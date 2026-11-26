@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartPark — Componentes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Design System — SmartPark</h1>
+
+      <section>
+        <h2>Botões</h2>
+        <button class="btn">Secundário</button>
+        <button class="btn btn--primary">Primário</button>
+        <button class="btn btn--ghost">Ghost</button>
+        <button class="btn" disabled>Desabilitado</button>
+      </section>
+
+      <section>
+        <h2>Inputs</h2>
+        <label class="field">
+          <span class="label">E-mail</span>
+          <input class="input" type="email" placeholder="seu@email.com" />
+        </label>
+      </section>
+
+      <section>
+        <h2>Card + Badge</h2>
+        <div class="card">
+          <h3>Unidade Centro</h3>
+          <p class="muted">Rua X, 123</p>
+          <span class="badge badge--ok">Disponível</span>
+          <span class="badge badge--off">Lotado</span>
+          <span class="badge badge--pending">Pendente</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Skeleton</h2>
+        <div class="skeleton" style="width: 60%; height: 1.5em"></div>
+      </section>
+
+      <section>
+        <h2>Empty</h2>
+        <div class="empty">
+          <div class="empty__icon">📭</div>
+          <p>Você ainda não tem reservas</p>
+          <button class="btn btn--primary">Ver mapa</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Testar toast</h2>
+        <button class="btn" onclick="window.__testToast()">Mostrar toast</button>
+      </section>
+
+      <section>
+        <h2>Teste de funções</h2>
+        <button class="btn" id="test-el">el()</button>
+        <button class="btn" id="test-brl">formatBRL</button>
+        <button class="btn" id="test-date">formatDateTime</button>
+        <button class="btn" id="test-toast-info">toast info</button>
+        <button class="btn" id="test-toast-error">toast error</button>
+        <button class="btn" id="test-xss">Teste XSS</button>
+      </section>
+
+      <div id="test-output"></div>
+
+      <script type="module">
+        import { el, formatBRL, formatDateTime, toast, messageFor } from './js/ui.js';
+
+        const out = document.getElementById('test-output');
+
+        document.getElementById('test-el').onclick = () => {
+          out.innerHTML = '';
+          out.append(
+            el(
+              'div',
+              { class: 'card' },
+              el('h3', { text: 'Criado com el()' }),
+              el('p', { class: 'muted', text: 'Texto seguro via textContent' }),
+              el('button', { class: 'btn btn--primary', onClick: () => toast('Clicou!') }, 'Botão'),
+            ),
+          );
+        };
+
+        document.getElementById('test-brl').onclick = () => {
+          toast(`1000 centavos = ${formatBRL(1000)}`);
+        };
+
+        document.getElementById('test-date').onclick = () => {
+          toast(formatDateTime('2026-12-15T13:00:00Z'));
+        };
+
+        document.getElementById('test-toast-info').onclick = () => toast('Info', 'info');
+        document.getElementById('test-toast-error').onclick = () => toast('Erro!', 'error');
+
+        document.getElementById('test-xss').onclick = () => {
+          out.innerHTML = '';
+          const malicious = '<img src=x onerror=alert("XSS!")>';
+          out.append(el('div', { class: 'card' }, el('p', { text: malicious })));
+        };
+      </script>
+    </main>
+
+    <script type="module">
+      import { toast } from './js/ui.js';
+      window.__testToast = () => toast('Teste de toast — sucesso!', 'success');
+    </script>
+  </body>
+</html>
