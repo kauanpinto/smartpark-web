@@ -1,0 +1,25 @@
+:root {
+  --bg: #000;
+  --surface: #0b0b0b;
+  --surface-2: #141414;
+  --line: #2a2a2a;
+  --fg: #fff;
+  --muted: #9a9a9a;
+  --inv-bg: #fff;
+  --inv-fg: #000;
+
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 2rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius: 4px;
+  --header-h: 56px;
+}
