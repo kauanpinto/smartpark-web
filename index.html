@@ -112,6 +112,17 @@
         };
       </script>
     </main>
+    <script type="module">
+      import { authReady, login, getIdToken, isAdmin, logout } from './js/auth.js';
+      import { listParkingLots, createReservation } from './js/api.js';
+
+      window.auth = { authReady, login, getIdToken, isAdmin, logout };
+      window.api = { listParkingLots, createReservation };
+
+      authReady.then((user) => {
+        console.log('[auth] ready —', user ? `logado: ${user.email}` : 'deslogado');
+      });
+    </script>
 
     <script type="module">
       import { toast } from './js/ui.js';
