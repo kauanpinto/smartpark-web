@@ -181,3 +181,70 @@
   font-size: 2.5rem;
   margin-bottom: var(--space-3);
 }
+
+#app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-4);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  z-index: 100;
+  gap: var(--space-4);
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.header-nav {
+  display: flex;
+  gap: var(--space-4);
+  flex: 1;
+  margin-left: var(--space-6);
+}
+
+.header-nav a {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.header-nav a:hover {
+  color: var(--fg);
+}
+
+.header-auth {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.header-email {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .header-nav {
+    margin-left: 0;
+    gap: var(--space-3);
+  }
+  .header-email {
+    display: none;
+  }
+}
