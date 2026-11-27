@@ -1,5 +1,6 @@
 import { createReservation, getAvailability } from './api.js';
 import { authReady } from './auth.js';
+import { startCheckout } from './checkout.js';
 import { goToLogin, redirectIfUnauthorized } from './guard.js';
 import { openReservationSummary } from './reservation-modal.js';
 import { formatBRL, messageFor, toast } from './ui.js';
@@ -371,10 +372,7 @@ async function handleReserve(lot) {
     });
 
     openReservationSummary(reservation, {
-      onPay: async () => {
-        toast('O pagamento será ligado no commit W08.', 'info');
-        return false;
-      },
+      onPay: startCheckout,
       onClosed: () => recheckAvailability(lot),
     });
   } catch (error) {
