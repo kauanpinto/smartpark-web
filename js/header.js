@@ -1,11 +1,6 @@
 import { el } from './ui.js';
 import { authReady, isAdmin, logout } from './auth.js';
-
-function currentPage() {
-  const path = window.location.pathname;
-
-  return path.split('/').pop() || 'index.html';
-}
+import { currentPageWithQuery } from './guard.js';
 
 export async function renderHeader() {
   const header = document.getElementById('app-header');
@@ -46,7 +41,7 @@ export async function renderHeader() {
       ),
     );
   } else {
-    const next = currentPage();
+    const next = currentPageWithQuery();
 
     authActions.append(
       el(

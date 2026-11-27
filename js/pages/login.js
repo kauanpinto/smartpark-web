@@ -2,6 +2,7 @@ import { renderHeader } from '../header.js';
 import { login, register, authReady } from '../auth.js';
 
 const VALID_NEXT = ['index.html', 'reservations.html', 'admin.html', 'payment.html'];
+const DEFAULT_NEXT = 'index.html';
 
 let mode = 'login';
 
@@ -43,9 +44,22 @@ function clearError() {
 }
 
 function getRedirectTarget() {
-  const next = new URLSearchParams(window.location.search).get('next');
+  const raw = new URLSearchParams(window.location.search).get('next');
 
-  return VALID_NEXT.includes(next) ? next : 'index.html';
+  if (!raw) return DEFAULT_NEXT;
+
+  try {
+    const url = new URL(raw, window.location.href);
+    const page = url.pathname.split('/').pop();
+
+    if (url.origin !== window.location.origin || !VALID_NEXT.includes(page)) {
+      return DEFAULT_NEXT;
+    }
+
+    return `${page}${url.search}`;
+  } catch {
+    return DEFAULT_NEXT;
+  }
 }
 
 function translateFirebaseError(code) {

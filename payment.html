@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SmartPark — Pagamentos</title>
+    <meta name="theme-color" content="#000000" />
+    <title>SmartPark — Pagamento</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,14 +18,16 @@
   </head>
   <body>
     <header id="app-header"></header>
-    <main class="container">
-      <h1>Pagamentos</h1>
-      <p class="muted">Em construção.</p>
+
+    <main class="container payment-page">
+      <div id="payment-root" aria-live="polite" aria-busy="true">
+        <div class="card payment" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <h1 class="payment__title">Confirmando pagamento…</h1>
+        </div>
+      </div>
     </main>
 
-    <script type="module">
-      import { renderHeader } from './js/header.js';
-      renderHeader();
-    </script>
+    <script type="module" src="js/pages/payment.js"></script>
   </body>
 </html>
