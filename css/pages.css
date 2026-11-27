@@ -845,3 +845,143 @@ main {
     transform: rotate(360deg);
   }
 }
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.page-head h1 {
+  font-size: var(--fs-xl);
+}
+
+.reservations-page {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 760px;
+}
+
+.reservations-page .page-head {
+  margin-bottom: 0;
+}
+
+.reservation-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.reservation-skeleton {
+  height: 88px;
+}
+
+.reservation-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 88px;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.reservation-item:hover {
+  border-color: var(--fg);
+}
+
+.reservation-item__main {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.reservation-item__code {
+  font-size: var(--fs-md);
+  letter-spacing: 0.1em;
+}
+
+.reservation-item__lot {
+  font-size: var(--fs-sm);
+}
+
+.reservation-item__period {
+  font-size: var(--fs-xs);
+}
+
+.reservation-item__side {
+  display: grid;
+  flex-shrink: 0;
+  justify-items: end;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+.reservations__cta {
+  margin-top: var(--space-4);
+}
+
+.reservations__error {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  color: var(--error);
+  border: 1px solid var(--error);
+  border-radius: var(--radius);
+}
+
+.telegram {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.telegram__title {
+  font-size: var(--fs-md);
+}
+
+.telegram__text {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.telegram__code-box {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.telegram__code-box[hidden] {
+  display: none;
+}
+
+.telegram__code {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .reservation-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reservation-item__side {
+    grid-auto-flow: column;
+    justify-content: space-between;
+    justify-items: start;
+    align-items: center;
+  }
+}

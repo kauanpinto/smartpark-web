@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SmartPark — Reservas</title>
+    <meta name="theme-color" content="#000000" />
+    <title>SmartPark — Minhas reservas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,14 +18,44 @@
   </head>
   <body>
     <header id="app-header"></header>
-    <main class="container">
-      <h1>Minhas reservas</h1>
-      <p class="muted">Em construção.</p>
+
+    <main class="container reservations-page">
+      <div class="page-head">
+        <h1>Minhas reservas</h1>
+        <button type="button" id="reservations-refresh" class="btn btn--ghost">Atualizar</button>
+      </div>
+
+      <section class="card telegram" aria-labelledby="telegram-title">
+        <h2 id="telegram-title" class="telegram__title">Notificações no Telegram</h2>
+        <p id="telegram-status" class="telegram__text muted" role="status">Verificando conexão…</p>
+
+        <div id="telegram-code-box" class="telegram__code-box" hidden>
+          <p class="label">Seu código de vínculo (vale por 10 minutos)</p>
+          <p id="telegram-code" class="telegram__code"></p>
+          <a
+            id="telegram-link"
+            class="btn btn--primary"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            Abrir o bot no Telegram
+          </a>
+          <p class="telegram__text muted">Toque em <strong>Start</strong> no bot para concluir.</p>
+        </div>
+
+        <button type="button" id="telegram-connect" class="btn btn--ghost" disabled>
+          Conectar Telegram
+        </button>
+      </section>
+
+      <section aria-labelledby="reservations-title">
+        <h2 id="reservations-title" class="visually-hidden">Histórico de reservas</h2>
+        <div id="reservation-list" aria-live="polite" aria-busy="true"></div>
+      </section>
     </main>
 
-    <script type="module">
-      import { renderHeader } from './js/header.js';
-      renderHeader();
-    </script>
+    <script type="module" src="js/pages/reservations.js"></script>
   </body>
 </html>
