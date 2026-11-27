@@ -1,8 +1,13 @@
-import { getAvailability } from './api.js';
-import { formatBRL, messageFor } from './ui.js';
+import { createReservation, getAvailability } from './api.js';
+import { authReady } from './auth.js';
+import { goToLogin, redirectIfUnauthorized } from './guard.js';
+import { openReservationSummary } from './reservation-modal.js';
+import { formatBRL, messageFor, toast } from './ui.js';
 
 const DEBOUNCE_MS = 400;
 const MAX_PERIOD_DAYS = 30;
+const MAX_RESERVATION_HOURS = 12;
+const CLOCK_TOLERANCE_MS = 60_000;
 
 let parkingLots = [];
 let selectedLot = null;
@@ -10,6 +15,14 @@ let debounceTimer = null;
 let requestId = 0;
 let focusLotCallback = null;
 let isExpanded = false;
+let bookable = null;
+let isReserving = false;
+let isLoggedIn = false;
+
+authReady.then((user) => {
+  isLoggedIn = Boolean(user);
+  refreshReserveButton();
+});
 
 const panel = document.createElement('aside');
 panel.className = 'parking-panel';
@@ -86,6 +99,8 @@ function updatePanelState() {
       ? selectedLot.name
       : `${parkingLots.length} estacionamentos disponíveis`;
   }
+
+  refreshReserveButton();
 }
 
 function renderPanel() {
@@ -265,11 +280,20 @@ function renderDetails(lot) {
     createElement('p', 'parking-availability__loading', 'Consultando disponibilidade...'),
   );
 
-  period.append(arrivalLabel, departureLabel, error, result);
+  const reserveButton = createElement('button', 'btn btn--primary parking-period__submit');
+
+  reserveButton.type = 'button';
+  reserveButton.id = 'parking-reserve';
+  reserveButton.addEventListener('click', () => handleReserve(lot));
+
+  period.append(arrivalLabel, departureLabel, error, result, reserveButton);
   details.append(heading, information, period);
 
   const handlePeriodChange = () => {
     clearTimeout(debounceTimer);
+
+    bookable = null;
+    refreshReserveButton();
 
     error.textContent = '';
     result.replaceChildren(
@@ -306,8 +330,89 @@ function updateAvailabilityError(message) {
   if (error) error.textContent = message;
 }
 
+function refreshReserveButton() {
+  const button = panel.querySelector('#parking-reserve');
+
+  if (!button) return;
+
+  button.textContent = isReserving
+    ? 'Reservando...'
+    : isLoggedIn
+      ? 'Reservar e pagar'
+      : 'Entrar para reservar';
+  button.disabled = isReserving || bookable === null;
+}
+
+function setBookable(value) {
+  bookable = value;
+  refreshReserveButton();
+}
+
+async function handleReserve(lot) {
+  if (isReserving || !bookable || selectedLot?.id !== lot.id) return;
+
+  const period = bookable;
+
+  isReserving = true;
+  refreshReserveButton();
+
+  try {
+    const user = await authReady;
+
+    if (!user) {
+      goToLogin('index.html');
+      return;
+    }
+
+    const reservation = await createReservation({
+      parking_lot_id: lot.id,
+      arrival_expected: period.arrival.toISOString(),
+      departure_expected: period.departure.toISOString(),
+    });
+
+    openReservationSummary(reservation, {
+      onPay: async () => {
+        toast('O pagamento será ligado no commit W08.', 'info');
+        return false;
+      },
+      onClosed: () => recheckAvailability(lot),
+    });
+  } catch (error) {
+    await handleReservationError(error, lot);
+  } finally {
+    isReserving = false;
+    refreshReserveButton();
+  }
+}
+
+async function handleReservationError(error, lot) {
+  if (await redirectIfUnauthorized(error, 'index.html')) return;
+
+  const message = messageFor(error.code);
+
+  if (error.code === 'INVALID_PERIOD' || error.code === 'OUTSIDE_OPENING_HOURS') {
+    updateAvailabilityError(message);
+    return;
+  }
+
+  toast(message, 'error');
+
+  if (error.code === 'SPACE_UNAVAILABLE') recheckAvailability(lot);
+}
+
+function recheckAvailability(lot) {
+  const arrival = panel.querySelector('#parking-arrival');
+  const departure = panel.querySelector('#parking-departure');
+
+  if (arrival && departure && selectedLot?.id === lot.id) {
+    checkAvailability(lot, arrival.value, departure.value);
+  }
+}
+
 async function checkAvailability(lot, arrivalValue, departureValue) {
   if (selectedLot?.id !== lot.id) return;
+
+  setBookable(null);
 
   const arrival = new Date(arrivalValue);
   const departure = new Date(departureValue);
@@ -323,7 +428,7 @@ async function checkAvailability(lot, arrivalValue, departureValue) {
     return;
   }
 
-  if (arrival <= new Date()) {
+  if (arrival.getTime() < Date.now() - CLOCK_TOLERANCE_MS) {
     updateAvailabilityError('A chegada deve ser em um horário futuro.');
     updateAvailability('Verifique o horário de chegada.', 'error');
     return;
@@ -331,6 +436,12 @@ async function checkAvailability(lot, arrivalValue, departureValue) {
 
   if (departure <= arrival) {
     updateAvailabilityError('A saída deve ser depois da chegada.');
+    updateAvailability('Verifique o período informado.', 'error');
+    return;
+  }
+
+  if (departure.getTime() - arrival.getTime() > MAX_RESERVATION_HOURS * 3_600_000) {
+    updateAvailabilityError(`A reserva pode ter no máximo ${MAX_RESERVATION_HOURS} horas.`);
     updateAvailability('Verifique o período informado.', 'error');
     return;
   }
@@ -359,7 +470,10 @@ async function checkAvailability(lot, arrivalValue, departureValue) {
     const priceMessage =
       estimatedPrice == null ? '' : ` • Estimativa: ${formatBRL(estimatedPrice)}`;
 
+    updateAvailabilityError('');
     updateAvailability(message + priceMessage, available > 0 ? 'success' : 'error');
+
+    if (available > 0) setBookable({ arrival, departure });
   } catch (error) {
     if (currentRequest !== requestId || selectedLot?.id !== currentLotId) {
       return;
@@ -406,6 +520,7 @@ export function selectParkingLot(lotId, focusMap = false) {
 
   clearTimeout(debounceTimer);
   requestId++;
+  bookable = null;
 
   selectedLot = lot;
   isExpanded = true;
