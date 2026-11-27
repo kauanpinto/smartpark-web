@@ -1,4 +1,4 @@
-export const API_BASE_URL = 'https://smartpark-api-x974.onrender.app';
+export const API_BASE_URL = 'https://smartpark-api-x974.onrender.com';
 
 export const firebaseConfig = {
   apiKey: 'AIzaSyDx4F3fEzRVQrkutXRGIqSbComKAgz1NnQ',
