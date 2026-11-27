@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
     <title>SmartPark — Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,14 +18,162 @@
   </head>
   <body>
     <header id="app-header"></header>
-    <main class="container">
-      <h1>Admin</h1>
-      <p class="muted">Em construção.</p>
+
+    <main class="container admin-page">
+      <p id="admin-loading" class="muted" role="status">Verificando permissão…</p>
+
+      <section id="admin-restricted" class="empty" hidden>
+        <p class="empty__icon" aria-hidden="true">!</p>
+        <h1>Acesso restrito</h1>
+        <p>Esta área é exclusiva para operadores do SmartPark.</p>
+        <a class="btn btn--primary admin__back" href="index.html">Voltar ao mapa</a>
+      </section>
+
+      <div id="admin-app" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Painel do operador</h1>
+            <p id="admin-updated" class="muted admin__updated" role="status"></p>
+          </div>
+          <button type="button" id="admin-refresh" class="btn btn--ghost">Atualizar</button>
+        </div>
+
+        <p id="admin-error" class="login-error" role="alert" hidden></p>
+
+        <section class="admin-section" aria-labelledby="lots-title">
+          <h2 id="lots-title">Estacionamentos</h2>
+          <div id="lot-cards" class="lot-grid"></div>
+        </section>
+
+        <section class="admin-section" aria-labelledby="devices-title">
+          <h2 id="devices-title">Dispositivos</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Dispositivo</th>
+                  <th scope="col">Local</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Último sinal</th>
+                </tr>
+              </thead>
+              <tbody id="devices-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-section" aria-labelledby="alerts-title">
+          <h2 id="alerts-title">Alertas</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Referência</th>
+                  <th scope="col">Detalhe</th>
+                </tr>
+              </thead>
+              <tbody id="alerts-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-section card" aria-labelledby="new-lot-title">
+          <h2 id="new-lot-title">Novo estacionamento</h2>
+
+          <form id="lot-form" class="lot-form" novalidate>
+            <div class="field lot-form__wide" data-field="name">
+              <label class="label" for="lot-name">Nome</label>
+              <input class="input" id="lot-name" name="name" maxlength="80" required />
+              <p class="field__error" data-error-for="name" hidden></p>
+            </div>
+
+            <div class="field lot-form__wide" data-field="address">
+              <label class="label" for="lot-address">Endereço</label>
+              <input class="input" id="lot-address" name="address" maxlength="200" required />
+              <p class="field__error" data-error-for="address" hidden></p>
+            </div>
+
+            <div class="field" data-field="latitude">
+              <label class="label" for="lot-latitude">Latitude</label>
+              <input
+                class="input"
+                id="lot-latitude"
+                name="latitude"
+                inputmode="decimal"
+                placeholder="-12.2500"
+                required
+              />
+              <p class="field__error" data-error-for="latitude" hidden></p>
+            </div>
+
+            <div class="field" data-field="longitude">
+              <label class="label" for="lot-longitude">Longitude</label>
+              <input
+                class="input"
+                id="lot-longitude"
+                name="longitude"
+                inputmode="decimal"
+                placeholder="-38.9600"
+                required
+              />
+              <p class="field__error" data-error-for="longitude" hidden></p>
+            </div>
+
+            <div class="field" data-field="hourly_rate">
+              <label class="label" for="lot-rate">Tarifa por hora (R$)</label>
+              <input
+                class="input"
+                id="lot-rate"
+                name="hourly_rate"
+                inputmode="decimal"
+                placeholder="8,00"
+                required
+              />
+              <p class="field__error" data-error-for="hourly_rate" hidden></p>
+            </div>
+
+            <div class="field" data-field="spaces_count">
+              <label class="label" for="lot-spaces">Número de vagas</label>
+              <input
+                class="input"
+                id="lot-spaces"
+                name="spaces_count"
+                type="number"
+                min="1"
+                max="200"
+                step="1"
+                required
+              />
+              <p class="field__error" data-error-for="spaces_count" hidden></p>
+            </div>
+
+            <div class="field" data-field="open">
+              <label class="label" for="lot-open">Abre às</label>
+              <input class="input" id="lot-open" name="open" type="time" required />
+              <p class="field__error" data-error-for="open" hidden></p>
+            </div>
+
+            <div class="field" data-field="close">
+              <label class="label" for="lot-close">Fecha às</label>
+              <input class="input" id="lot-close" name="close" type="time" required />
+              <p class="field__error" data-error-for="close" hidden></p>
+            </div>
+
+            <div class="field lot-form__wide" data-field="device_id">
+              <label class="label" for="lot-device">ID do dispositivo (opcional)</label>
+              <input class="input" id="lot-device" name="device_id" maxlength="64" />
+              <p class="field__error" data-error-for="device_id" hidden></p>
+            </div>
+
+            <button type="submit" id="lot-submit" class="btn btn--primary lot-form__wide">
+              Cadastrar estacionamento
+            </button>
+          </form>
+        </section>
+      </div>
     </main>
 
-    <script type="module">
-      import { renderHeader } from './js/header.js';
-      renderHeader();
-    </script>
+    <script type="module" src="js/pages/admin.js"></script>
   </body>
 </html>

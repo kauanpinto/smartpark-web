@@ -30,12 +30,12 @@ export async function getIdToken(forceRefresh = false) {
   return user.getIdToken(forceRefresh);
 }
 
-export async function isAdmin() {
+export async function isAdmin(forceRefresh = false) {
   const user = auth.currentUser;
 
   if (!user) return false;
 
-  const result = await user.getIdTokenResult();
+  const result = await user.getIdTokenResult(forceRefresh);
 
   return result.claims.role === 'admin';
 }
