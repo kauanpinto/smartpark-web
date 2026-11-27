@@ -46,16 +46,18 @@ export function setLotSelectionHandler(handler) {
 function createMarker(lot, onReserve) {
   const isEmpty = Number(lot.available_now) === 0;
   const markerClass = `lot-marker${isEmpty ? ' lot-marker--empty' : ''}`;
-
   const icon = L.divIcon({
     className: 'custom-div-icon',
-    html: `<div class="${markerClass}">${isEmpty ? '0' : lot.available_now}</div>`,
+    html: el('div', {
+      class: markerClass,
+      text: String(Number(lot.available_now) || 0),
+    }),
     iconSize: [40, 40],
     iconAnchor: [20, 40],
     popupAnchor: [0, -40],
   });
 
-  const marker = L.marker([lot.latitude, lot.longitude], { icon });
+  const marker = L.marker([lot.latitude, lot.longitude], { icon, title: lot.name, alt: lot.name });
 
   const popupContent = el(
     'div',

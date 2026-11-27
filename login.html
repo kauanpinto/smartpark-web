@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
     <title>SmartPark — Entrar</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,7 +34,6 @@
 
           <label class="field">
             <span class="label">Senha</span>
-
             <input
               class="input"
               type="password"
@@ -43,14 +44,13 @@
             />
           </label>
 
-          <p id="login-error" class="login-error" hidden></p>
+          <p id="login-error" class="login-error" role="alert" hidden></p>
 
           <button type="submit" class="btn btn--primary" id="login-submit">Entrar</button>
         </form>
 
         <p class="login-toggle">
           <span id="toggle-text">Não tem conta?</span>
-
           <button type="button" id="toggle-mode" class="link-btn">Criar conta</button>
         </p>
       </div>

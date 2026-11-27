@@ -1,11 +1,14 @@
 import { el } from './ui.js';
 import { authReady, isAdmin, logout } from './auth.js';
+import { initConnectionStatus } from './connection.js';
 import { currentPageWithQuery } from './guard.js';
 
 export async function renderHeader() {
   const header = document.getElementById('app-header');
 
   if (!header) return;
+
+  initConnectionStatus();
 
   const logo = el('a', { href: 'index.html', class: 'logo' }, 'SmartPark');
   const nav = el(

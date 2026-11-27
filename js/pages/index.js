@@ -82,8 +82,6 @@ async function loadLots() {
 
     hideOverlay();
     invalidateMapSize();
-
-    window.addEventListener('resize', invalidateMapSize);
   } catch (error) {
     const message = error.code
       ? messageFor(error.code)
@@ -93,5 +91,7 @@ async function loadLots() {
     toast(message, 'error');
   }
 }
+
+window.addEventListener('resize', invalidateMapSize);
 
 loadLots();
