@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
     <title>SmartPark — Mapa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,16 +22,18 @@
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/pages.css" />
   </head>
+
   <body>
     <header id="app-header"></header>
 
     <main class="map-page">
-      <div id="map"></div>
+      <div id="map" role="application" aria-label="Mapa dos estacionamentos disponíveis"></div>
 
       <div id="map-overlay" class="map-overlay">
-        <div class="map-state" id="map-state">
-          <div class="skeleton" style="width: 200px; height: 1.5em; margin-bottom: 8px"></div>
-          <div class="skeleton" style="width: 120px; height: 1em"></div>
+        <div class="map-state" id="map-state" role="status" aria-live="polite">
+          <div class="skeleton"></div>
+
+          <div class="skeleton"></div>
         </div>
       </div>
     </main>

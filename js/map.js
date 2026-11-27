@@ -4,6 +4,8 @@ const SMART_PARK_CENTER = [-12.25, -38.96];
 const ZOOM_INITIAL = 13;
 
 let map = null;
+let lotMarkers = new Map();
+let lotSelectionHandler = () => {};
 
 export function initMap() {
   if (map) return map;
@@ -21,6 +23,15 @@ export function initMap() {
     },
   ).addTo(map);
 
+  L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+    {
+      maxZoom: 16,
+      attribution: 'Labels &copy; Esri',
+      pane: 'overlayPane',
+    },
+  ).addTo(map);
+
   setTimeout(() => {
     map.invalidateSize();
   }, 200);
@@ -28,8 +39,12 @@ export function initMap() {
   return map;
 }
 
+export function setLotSelectionHandler(handler) {
+  lotSelectionHandler = typeof handler === 'function' ? handler : () => {};
+}
+
 function createMarker(lot, onReserve) {
-  const isEmpty = lot.available_now === 0;
+  const isEmpty = Number(lot.available_now) === 0;
   const markerClass = `lot-marker${isEmpty ? ' lot-marker--empty' : ''}`;
 
   const icon = L.divIcon({
@@ -66,28 +81,64 @@ function createMarker(lot, onReserve) {
       {
         class: 'btn btn--primary',
         disabled: isEmpty,
-        onClick: () => onReserve(lot),
+        onClick: () => {
+          onReserve(lot);
+        },
       },
       isEmpty ? 'Sem vagas' : 'Reservar',
     ),
   );
 
   marker.bindPopup(popupContent, { maxWidth: 280 });
+
+  marker.on('click', () => {
+    lotSelectionHandler(lot.id);
+  });
+
   return marker;
 }
 
 export function renderLots(lots, onReserve) {
-  const markers = lots.map((lot) => createMarker(lot, onReserve));
-  markers.forEach((m) => m.addTo(map));
+  lotMarkers.forEach((marker) => {
+    map.removeLayer(marker);
+  });
 
-  if (lots.length > 0) {
-    const bounds = L.latLngBounds(lots.map((l) => [l.latitude, l.longitude]));
-    map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+  lotMarkers.clear();
+
+  if (!Array.isArray(lots) || lots.length === 0) {
+    return [];
   }
+
+  const markers = lots.map((lot) => {
+    const marker = createMarker(lot, onReserve);
+
+    marker.addTo(map);
+    lotMarkers.set(lot.id, marker);
+
+    return marker;
+  });
+
+  const bounds = L.latLngBounds(lots.map((lot) => [lot.latitude, lot.longitude]));
+
+  map.fitBounds(bounds, {
+    padding: [50, 50],
+    maxZoom: 15,
+  });
 
   return markers;
 }
 
+export function focusLot(lotId) {
+  const marker = lotMarkers.get(lotId);
+
+  if (!marker || !map) return;
+
+  map.setView(marker.getLatLng(), 16);
+  marker.openPopup();
+}
+
 export function invalidateMapSize() {
-  if (map) map.invalidateSize();
+  if (map) {
+    map.invalidateSize();
+  }
 }

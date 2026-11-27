@@ -7,6 +7,7 @@
   --muted: #9a9a9a;
   --inv-bg: #fff;
   --inv-fg: #000;
+  --error: #ff6b6b;
 
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fs-xs: 0.75rem;
