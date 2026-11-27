@@ -110,6 +110,11 @@
   font-weight: 600;
   z-index: 1000;
   animation: slideUp 0.2s ease-out;
+  width: max-content;
+  max-width: calc(100dvw - 32px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 @keyframes slideUp {
@@ -209,6 +214,7 @@
 .header-nav {
   display: flex;
   gap: var(--space-4);
+  align-items: center;
   flex: 1;
   margin-left: var(--space-6);
 }

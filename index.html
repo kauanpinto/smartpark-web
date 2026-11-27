@@ -10,6 +10,12 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
@@ -17,14 +23,24 @@
   </head>
   <body>
     <header id="app-header"></header>
-    <main class="container">
-      <h1>Mapa</h1>
-      <p class="muted">Em construção (W05).</p>
+
+    <main class="map-page">
+      <div id="map"></div>
+
+      <div id="map-overlay" class="map-overlay">
+        <div class="map-state" id="map-state">
+          <div class="skeleton" style="width: 200px; height: 1.5em; margin-bottom: 8px"></div>
+          <div class="skeleton" style="width: 120px; height: 1em"></div>
+        </div>
+      </div>
     </main>
 
-    <script type="module">
-      import { renderHeader } from './js/header.js';
-      renderHeader();
-    </script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+    <script type="module" src="js/pages/index.js"></script>
   </body>
 </html>
