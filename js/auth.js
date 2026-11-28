@@ -23,7 +23,7 @@ export function getCurrentUser() {
 }
 
 export async function getIdToken(forceRefresh = false) {
-  const user = auth.currentUser;
+  const user = auth.currentUser ?? (await authReady);
 
   if (!user) return null;
 
@@ -31,7 +31,7 @@ export async function getIdToken(forceRefresh = false) {
 }
 
 export async function isAdmin(forceRefresh = false) {
-  const user = auth.currentUser;
+  const user = auth.currentUser ?? (await authReady);
 
   if (!user) return false;
 
