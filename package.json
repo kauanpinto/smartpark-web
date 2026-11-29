@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check:security": "node ./scripts/check-security.mjs"
   },
   "keywords": [],
   "author": "",

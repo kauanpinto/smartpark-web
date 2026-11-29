@@ -137,7 +137,7 @@ Preto e branco, sem cor de destaque. Estados nunca dependem só de cor: **Dispon
 
 ## Deploy
 
-> A interface web ainda não está publicada. Em desenvolvimento.
+Interface web publicada em https://smartpark-web.netlify.app
 
 O Mercado Pago volta para `payment.html?result=success|pending|failure&reservation=<id>`; com `auto_return` ele exige URL https pública. Em desenvolvimento, publique o front ou use um segundo túnel.
 
